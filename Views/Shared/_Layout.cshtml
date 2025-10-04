@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Dr. Münevver Bilgin</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        :root {
+            --primary: #3C3432; --secondary: #C9A66B; --light: #F4F1DE; --card: #E0C2A0; --dark: #3C3432; --text: #3C3432; --white: #ffffff; --shadow: 0 4px 6px rgba(60,52,50,.12); --transition: all .3s ease;
+        }
+        /* Global container to match home page */
+        .container { width:100%; max-width:1200px; margin:0 auto; padding:0 20px; }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        .header-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { display:flex; align-items:center; }
+        .logo h1 { font-size:1.5rem; margin-bottom:0; color: var(--primary); }
+        .logo span { color: var(--secondary); }
+        nav ul { display:flex; list-style:none; }
+        nav ul li { margin-left:30px; }
+        nav ul li a { text-decoration:none; color: var(--dark); font-weight:500; transition: var(--transition); position:relative; }
+        nav ul li a:hover { color: var(--primary); }
+        nav ul li a:after { content:''; position:absolute; bottom:-5px; left:0; width:0; height:2px; background-color: var(--primary); transition: var(--transition); }
+        nav ul li a:hover:after { width:100%; }
+        .mobile-menu { display:none; font-size:1.5rem; cursor:pointer; }
+        @@media (max-width:768px){
+            nav { position:fixed; top:70px; left:-100%; width:80%; height:calc(100vh - 70px); background-color:var(--white); transition:var(--transition); box-shadow:var(--shadow); z-index:999; }
+            nav.active { left:0; }
+            nav ul { flex-direction:column; padding:30px; }
+            nav ul li { margin:0 0 20px 0; }
+            .mobile-menu { display:block; }
+        }
+        html, body { height: 100%; }
+        body { margin:0; padding-top:72px; display:flex; flex-direction:column; }
+        main { flex: 1; }
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        /* Match home page container sizing inside footer */
+        footer .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo h3 {
+            color: var(--white);
+            margin-bottom: 15px;
+        }
+
+        .footer-links h4, .footer-services h4, .footer-contact h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            position: relative;
+        }
+        /* Footer contact heading align with text lines */
+        .footer-contact h4 { padding-left: 26px; }
+
+        .footer-links h4:after, .footer-services h4:after, .footer-contact h4:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links ul li, .footer-services ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a, .footer-services ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            display: inline-block;
+            padding-left: 26px; /* align with headings */
+        }
+
+        .footer-links ul li a:hover, .footer-services ul li a:hover {
+            color: var(--primary);
+            padding-left: 5px;
+        }
+
+        .footer-contact p {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-left: 26px; /* align with heading */
+        }
+
+        .footer-contact i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <h1>Dr. <span>Münevver Bilgin</span></h1>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">Ana Sayfa</a></li>
+                    <li><a href="/#about">Hakkımda</a></li>
+                    <li><a href="/#services">Hizmetler</a></li>
+                    <li><a href="/#treatments">Tedaviler</a></li>
+                    <li><a href="/#articles">Makaleler</a></li>
+                    <li><a href="/#contact">İletişim</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-logo">
+                    <h3>Dr. Münevver Bilgin</h3>
+                    <p>Çocuk Sağlığı ve Hastalıkları Uzmanı<br>Tamamlayıcı Tıp Uygulamaları</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Hızlı Bağlantılar</h4>
+                    <ul>
+                        <li><a href="/">Ana Sayfa</a></li>
+                        <li><a href="/#about">Hakkımda</a></li>
+                        <li><a href="/#services">Hizmetler</a></li>
+                        <li><a href="/#treatments">Tedaviler</a></li>
+                        <li><a href="/#articles">Makaleler</a></li>
+                        <li><a href="/#contact">İletişim</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Hizmetlerimiz</h4>
+                    <ul>
+                        <li><a href="#">Pediatri</a></li>
+                        <li><a href="#">Akupunktur</a></li>
+                        <li><a href="#">Ozon Terapi</a></li>
+                        <li><a href="#">Hacamat</a></li>
+                        <li><a href="#">PRP Tedavisi</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>İletişim</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Başakşehir 1. Etap, İstanbul</p>
+                    <p><i class="fas fa-phone"></i> 0 (850) 474 25 10</p>
+                    <p><i class="fas fa-envelope"></i> info@drmuneverbilgin.com</p>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: white; margin-right: 15px; font-size: 1.2rem;"><i class="fab fa-instagram"></i></a>
+                        <a href="#" style="color: white; font-size: 1.2rem;"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; @DateTime.Now.Year Dr. Münevver Bilgin. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            var menuBtn = document.querySelector('.mobile-menu');
+            if(menuBtn){ menuBtn.addEventListener('click', function(){ document.querySelector('nav').classList.toggle('active'); }); }
+            // Header padding sabit kalsın, sadece gölge/renk istenirse ileride eklenir
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

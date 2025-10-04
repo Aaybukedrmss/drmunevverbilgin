@@ -1,0 +1,133 @@
+@model IEnumerable<DoctorPresentation.Models.Doctor>
+
+@{
+    ViewData["Title"] = "Doktorlar";
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2><i class="fas fa-users me-2"></i>Doktorlar</h2>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>Yeni Doktor Ekle
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var doctor in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card doctor-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="doctor-avatar me-3">
+                                    @if (!string.IsNullOrEmpty(doctor.ProfileImage))
+                                    {
+                                        <img src="@doctor.ProfileImage" alt="@doctor.FullName" class="rounded-circle" width="60" height="60">
+                                    }
+                                    else
+                                    {
+                                        <div class="avatar-placeholder-small">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                    }
+                                </div>
+                                <div>
+                                    <h5 class="card-title mb-1">@doctor.FullName</h5>
+                                    <p class="text-muted mb-0">@doctor.Title</p>
+                                </div>
+                            </div>
+                            
+                            @if (doctor.Department != null)
+                            {
+                                <p class="text-primary mb-2">
+                                    <i class="fas fa-building me-1"></i>@doctor.Department.Name
+                                </p>
+                            }
+
+                            <div class="specializations mb-3">
+                                @foreach (var spec in doctor.DoctorSpecializations.Take(3))
+                                {
+                                    <span class="badge bg-light text-dark me-1 mb-1">@spec.Specialization?.Name</span>
+                                }
+                            </div>
+
+                            <div class="card-actions">
+                                <a asp-action="Details" asp-route-id="@doctor.Id" class="btn btn-outline-primary btn-sm me-2">
+                                    <i class="fas fa-eye me-1"></i>Detaylar
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@doctor.Id" class="btn btn-outline-secondary btn-sm me-2">
+                                    <i class="fas fa-edit me-1"></i>Düzenle
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@doctor.Id" class="btn btn-outline-danger btn-sm">
+                                    <i class="fas fa-trash me-1"></i>Sil
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center">
+            <div class="empty-state">
+                <i class="fas fa-user-md empty-icon"></i>
+                <h3>Henüz doktor eklenmemiş</h3>
+                <p class="text-muted">Sisteme doktor eklemek için aşağıdaki butona tıklayın.</p>
+                <a asp-action="Create" class="btn btn-primary">
+                    <i class="fas fa-plus me-2"></i>İlk Doktoru Ekle
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .doctor-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .doctor-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .doctor-avatar img {
+        object-fit: cover;
+    }
+
+    .avatar-placeholder-small {
+        width: 60px;
+        height: 60px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        color: #6c757d;
+    }
+
+    .card-actions {
+        margin-top: auto;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+    }
+
+    .empty-icon {
+        font-size: 80px;
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+</style>

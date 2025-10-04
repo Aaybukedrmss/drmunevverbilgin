@@ -1,0 +1,129 @@
+@model IEnumerable<DoctorPresentation.Models.Department>
+
+@{
+    ViewData["Title"] = "Bölümler";
+}
+
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="fas fa-building me-2"></i>Bölümler</h2>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="row">
+            @foreach (var department in Model)
+            {
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card department-card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-hospital me-2 text-primary"></i>@department.Name
+                            </h5>
+                            
+                            @if (!string.IsNullOrEmpty(department.Description))
+                            {
+                                <p class="card-text">@department.Description</p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(department.HeadOfDepartment))
+                            {
+                                <p class="text-muted">
+                                    <i class="fas fa-user-tie me-1"></i>
+                                    <strong>Bölüm Başkanı:</strong> @department.HeadOfDepartment
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(department.Location))
+                            {
+                                <p class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    <strong>Konum:</strong> @department.Location
+                                </p>
+                            }
+
+                            <div class="mt-3">
+                                <span class="badge bg-info">
+                                    <i class="fas fa-users me-1"></i>
+                                    @department.Doctors.Count Doktor
+                                </span>
+                            </div>
+
+                            @if (department.Doctors.Any())
+                            {
+                                <div class="mt-3">
+                                    <h6>Doktorlar:</h6>
+                                    <div class="doctor-list">
+                                        @foreach (var doctor in department.Doctors.Take(3))
+                                        {
+                                            <div class="doctor-item">
+                                                <a asp-controller="Home" asp-action="DoctorDetails" asp-route-id="@doctor.Id" class="text-decoration-none">
+                                                    <i class="fas fa-user-md me-1"></i>@doctor.FullName
+                                                </a>
+                                            </div>
+                                        }
+                                        @if (department.Doctors.Count > 3)
+                                        {
+                                            <div class="text-muted">
+                                                <i class="fas fa-ellipsis-h me-1"></i>
+                                                ve @(department.Doctors.Count - 3) doktor daha...
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="text-center">
+            <div class="empty-state">
+                <i class="fas fa-building empty-icon"></i>
+                <h3>Henüz bölüm eklenmemiş</h3>
+                <p class="text-muted">Sisteme bölüm eklemek için veritabanına veri eklemeniz gerekiyor.</p>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .department-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .department-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .doctor-item {
+        margin-bottom: 5px;
+    }
+
+    .doctor-item a {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .doctor-item a:hover {
+        color: #007bff;
+    }
+
+    .empty-state {
+        padding: 60px 20px;
+    }
+
+    .empty-icon {
+        font-size: 80px;
+        color: #6c757d;
+        margin-bottom: 20px;
+    }
+</style>

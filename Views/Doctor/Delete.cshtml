@@ -1,0 +1,105 @@
+@model DoctorPresentation.Models.Doctor
+
+@{
+    ViewData["Title"] = "Doktor Sil";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h4><i class="fas fa-exclamation-triangle me-2"></i>Doktor Sil</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        Bu doktoru silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            <div class="doctor-avatar mb-3">
+                                @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                                {
+                                    <img src="@Model.ProfileImage" alt="@Model.FullName" class="rounded-circle" width="120" height="120">
+                                }
+                                else
+                                {
+                                    <div class="avatar-placeholder-medium">
+                                        <i class="fas fa-user-md"></i>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <h5>@Model.FullName</h5>
+                            <p class="text-muted">@Model.Title</p>
+                            
+                            @if (Model.Department != null)
+                            {
+                                <p class="text-primary">
+                                    <i class="fas fa-building me-2"></i>@Model.Department.Name
+                                </p>
+                            }
+
+                            @if (Model.Email != null)
+                            {
+                                <p><i class="fas fa-envelope me-2"></i>@Model.Email</p>
+                            }
+
+                            @if (Model.Phone != null)
+                            {
+                                <p><i class="fas fa-phone me-2"></i>@Model.Phone</p>
+                            }
+
+                            @if (Model.DoctorSpecializations.Any())
+                            {
+                                <div class="mt-3">
+                                    <strong>Uzmanlık Alanları:</strong>
+                                    <div class="mt-2">
+                                        @foreach (var spec in Model.DoctorSpecializations)
+                                        {
+                                            <span class="badge bg-primary me-1">@spec.Specialization?.Name</span>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <form asp-action="Delete" method="post" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left me-2"></i>İptal
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="fas fa-trash me-2"></i>Sil
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .avatar-placeholder-medium {
+        width: 120px;
+        height: 120px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 60px;
+        color: #6c757d;
+    }
+
+    .doctor-avatar img {
+        object-fit: cover;
+    }
+</style>

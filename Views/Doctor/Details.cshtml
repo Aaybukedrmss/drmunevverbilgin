@@ -1,0 +1,209 @@
+@{
+    ViewData["Title"] = "Doktor Detayları";
+}
+
+<div class="container my-5">
+    <div class="row">
+        <div class="col-lg-4">
+            <div class="card doctor-profile-card">
+                <div class="card-body text-center">
+                    <div class="doctor-avatar mb-4">
+                        @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                        {
+                            <img src="@Model.ProfileImage" alt="@Model.FullName" class="rounded-circle" width="200" height="200">
+                        }
+                        else
+                        {
+                            <div class="avatar-placeholder-large">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                        }
+                    </div>
+                    <h3 class="card-title">@Model.FullName</h3>
+                    <p class="text-muted">@Model.Title</p>
+                    
+                    @if (Model.Department != null)
+                    {
+                        <p class="text-primary">
+                            <i class="fas fa-building me-2"></i>@Model.Department.Name
+                        </p>
+                    }
+
+                    <div class="contact-info mt-4">
+                        @if (!string.IsNullOrEmpty(Model.Email))
+                        {
+                            <p><i class="fas fa-envelope me-2"></i>@Model.Email</p>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Phone))
+                        {
+                            <p><i class="fas fa-phone me-2"></i>@Model.Phone</p>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Address))
+                        {
+                            <p><i class="fas fa-map-marker-alt me-2"></i>@Model.Address</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-user me-2"></i>Hakkında</h4>
+                </div>
+                <div class="card-body">
+                    @if (!string.IsNullOrEmpty(Model.Biography))
+                    {
+                        <p>@Model.Biography</p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Biografi bilgisi henüz eklenmemiş.</p>
+                    }
+                </div>
+            </div>
+
+            @if (Model.DoctorSpecializations.Any())
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4><i class="fas fa-certificate me-2"></i>Uzmanlık Alanları</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            @foreach (var spec in Model.DoctorSpecializations)
+                            {
+                                <div class="col-md-6 mb-2">
+                                    <span class="badge bg-primary fs-6 p-2">@spec.Specialization?.Name</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.Educations.Any())
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4><i class="fas fa-graduation-cap me-2"></i>Eğitim</h4>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var education in Model.Educations)
+                        {
+                            <div class="education-item mb-3">
+                                <h6>@education.Degree</h6>
+                                <p class="text-muted mb-1">@education.Institution</p>
+                                @if (!string.IsNullOrEmpty(education.FieldOfStudy))
+                                {
+                                    <p class="text-muted mb-1">@education.FieldOfStudy</p>
+                                }
+                                @if (education.StartDate.HasValue && education.EndDate.HasValue)
+                                {
+                                    <p class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        @education.StartDate.Value.Year - @education.EndDate.Value.Year
+                                    </p>
+                                }
+                                @if (!string.IsNullOrEmpty(education.Description))
+                                {
+                                    <p class="small">@education.Description</p>
+                                }
+                            </div>
+                            <hr>
+                        }
+                    </div>
+                </div>
+            }
+
+            @if (Model.Experiences.Any())
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4><i class="fas fa-briefcase me-2"></i>Deneyim</h4>
+                    </div>
+                    <div class="card-body">
+                        @foreach (var experience in Model.Experiences)
+                        {
+                            <div class="experience-item mb-3">
+                                <h6>@experience.Position</h6>
+                                <p class="text-muted mb-1">@experience.Institution</p>
+                                @if (experience.StartDate.HasValue)
+                                {
+                                    <p class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        @experience.StartDate.Value.Year
+                                        @if (experience.EndDate.HasValue)
+                                        {
+                                            <span> - @experience.EndDate.Value.Year</span>
+                                        }
+                                        else if (experience.IsCurrentPosition)
+                                        {
+                                            <span> - Devam ediyor</span>
+                                        }
+                                    </p>
+                                }
+                                @if (!string.IsNullOrEmpty(experience.Description))
+                                {
+                                    <p class="small">@experience.Description</p>
+                                }
+                            </div>
+                            <hr>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+    
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Ana Sayfaya Dön
+            </a>
+            <a asp-controller="Doctor" asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                <i class="fas fa-edit me-2"></i>Düzenle
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .doctor-profile-card {
+        border: none;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar-placeholder-large {
+        width: 200px;
+        height: 200px;
+        background: #f8f9fa;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+        font-size: 80px;
+        color: #6c757d;
+    }
+
+    .contact-info p {
+        margin-bottom: 10px;
+        color: #6c757d;
+    }
+
+    .education-item, .experience-item {
+        padding-bottom: 15px;
+    }
+
+    .card {
+        border: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .card-header {
+        background-color: #f8f9fa;
+        border-bottom: 1px solid #dee2e6;
+    }
+</style>

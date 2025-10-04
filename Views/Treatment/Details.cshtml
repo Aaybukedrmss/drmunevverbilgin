@@ -1,0 +1,64 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var title = (string?)ViewData["Title"] ?? "Tedavi";
+}
+
+<div class="container" style="padding-top: 32px;">
+    <h1 class="treatment-title">@(ViewBag.TreatmentName ?? title)</h1>
+    <hr class="m-0" style="border-color: rgba(212,175,55,.18);">
+</div>
+
+<section class="treatment-section">
+<div class="container d-flex justify-content-center" style="max-width: 70%;">
+
+    <div class="row w-100 justify-content-center">
+        <div class="col-12 col-md-10 col-lg-9 col-xl-8">
+            <div class="card mb-4 card-neutral treatment-card">
+                @if (!string.IsNullOrWhiteSpace((string?)ViewBag.ImageUrl))
+                {
+                    <img src="@((string?)ViewBag.ImageUrl)" alt="@title" class="treatment-image" loading="lazy" decoding="async" />
+                }
+                <div class="card-body" style="padding: 22px 28px;">
+                    @if (!string.IsNullOrWhiteSpace((string?)ViewBag.ContentHtml))
+                    {
+                        @Html.Raw((string?)ViewBag.ContentHtml)
+                    }
+                    else
+                    {
+                        <p>Bu sayfaya tedaviyle ilgili uzun açıklama metni eklenir. İçerik, görseller ve alt başlıklar desteklenir.</p>
+                    }
+                    <div class="text-center mt-4 w-100">
+                        <a class="btn btn-accent btn-cta mx-auto d-inline-block" href="https://wa.me/905555555555?text=Merhaba%20randevu%20talep%20ediyorum%20-%20@title" target="_blank" rel="noopener">Randevu Talep Et</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+<style>
+    .treatment-title{ margin: 0; color: var(--text); text-align: center; }
+    .treatment-section{ padding: 20px 0 32px; display:flex; justify-content:center; }
+    .treatment-card{ border-radius:14px; box-shadow: 0 10px 24px rgba(46,38,35,.12); padding: 8px; }
+    .treatment-image{ display:block; width:70%; height:auto; margin: 40px auto 0; max-width:70%; border-top-left-radius:14px; border-top-right-radius:14px; border-bottom-left-radius:14px; border-bottom-right-radius:14px; }
+    .btn-cta{ min-width: 240px; padding: 14px 28px; }
+
+    /* Responsive tweaks */
+    @@media (max-width: 992px){
+        .treatment-section{ padding: 18px 0 28px; }
+        .treatment-card{ border-radius:12px; }
+    }
+    @@media (max-width: 768px){
+        .treatment-title{ font-size: 1.6rem; }
+        .treatment-card{ padding: 6px; }
+        .treatment-card .card-body{ padding: 18px 20px !important; }
+        .treatment-image{ width:100%; max-width:100%; }
+        .btn-cta{ min-width: 210px; padding: 12px 22px; }
+    }
+    @@media (max-width: 576px){
+        .treatment-title{ font-size: 1.4rem; }
+        .treatment-card{ padding: 6px; }
+        .treatment-card .card-body{ padding: 16px 16px !important; }
+    }
+</style>
